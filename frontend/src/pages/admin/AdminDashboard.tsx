@@ -15,12 +15,12 @@ import {
   ShieldAlert,
   Share2,
   Mail,
-  Search,
+  Search, LogOut,
 } from 'lucide-react';
 
 export const AdminDashboard: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate = useNavigate(); const handleLogout = () => { ['token','user','authToken','scholarship_token','adminToken','jwt'].forEach((k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); }); navigate('/login'); };
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -77,7 +77,7 @@ export const AdminDashboard: React.FC = () => {
               className="px-5 py-2.5 bg-[#D4AF37] hover:bg-[#e0bc46] text-slate-950 font-bold text-xs uppercase tracking-wider rounded-2xl transition-all shadow-md flex items-center gap-2"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>New Scholarship</span>
+              <span>New Scholarship</span></Link><button type="button" onClick={handleLogout} aria-label="Logout" title="Logout" className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-wider rounded-2xl transition-all shadow-md flex items-center gap-2"><LogOut className="w-4 h-4" /><span>Logout</span></button><Link to="/admin" className="hidden">
             </Link>
           </div>
         </div>
