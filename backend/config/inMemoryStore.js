@@ -707,3 +707,9 @@ for (const [id,title,slug,description,eligibility,amount,country,university,degr
     inMemoryStore.scholarships.push({_id:id,title,slug,description,eligibility,amount,country,university,degreeLevel,category,deadline:new Date(deadline),imageUrl:'/uploads/campus.svg',applyLink,tags:tags.split(', '),featured:true,views:0,createdAt:new Date(),updatedAt:new Date()});
   }
 }
+
+for (const s of inMemoryStore.scholarships) {
+  if (s.slug && !s.hostUniversity) {
+    Object.assign(s,{opportunityType:'scholarship',hostUniversity:s.university,fundingType:'Full',financialCoverage:s.amount,eligibilityCriteria:s.eligibility,requiredDocuments:'Academic transcripts, degree certificates, recommendation letters and statement of purpose. Check the official link for the full list.',applicationFee:'Free / No Application Fee',officialLink:s.applyLink,image:'/uploads/campus.svg',status:'open'});
+  }
+}
