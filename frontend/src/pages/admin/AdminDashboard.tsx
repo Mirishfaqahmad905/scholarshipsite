@@ -20,7 +20,7 @@ import {
 
 export const AdminDashboard: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate(); const handleLogout = () => { ['token','user','authToken','scholarship_token','adminToken','jwt'].forEach((k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); }); navigate('/login'); };
+  const navigate = useNavigate(); const handleLogout = () => { ['sp_token','token','user','authToken','scholarship_token','adminToken','jwt'].forEach((k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); }); window.location.href='/login'; };
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
