@@ -22,17 +22,8 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/api",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/(.*)", "destination": "https://scholarshipsitebackend.vercel.app/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "https://scholarshipsitebackend.vercel.app/uploads/$1" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
