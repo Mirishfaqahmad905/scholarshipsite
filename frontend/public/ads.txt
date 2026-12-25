@@ -1,0 +1,4 @@
+# Google AdSense ads.txt placeholder for Scholarship Portal
+# TODO: Replace pub-XXXXXXXXXXXXXXXX with your real AdSense publisher ID
+# (AdSense > Account > Account information > Publisher ID), then remove the # from the line below.
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
