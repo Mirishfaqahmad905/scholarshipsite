@@ -119,3 +119,26 @@ body.light-theme ::-webkit-scrollbar-thumb {
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+
+/* Design polish 2026-12-25 */
+html{scroll-behavior:smooth}
+::selection{background:#f59e0b;color:#111827}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#f59e0b,#b45309);border-radius:999px}
+::-webkit-scrollbar-track{background:transparent}
+nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+a,button{transition:all .22s ease}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0) scale(.98)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(245,158,11,.55);outline-offset:2px}
+input,select,textarea{transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{border-color:#f59e0b!important;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+article{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+article:hover{transform:translateY(-6px);box-shadow:0 24px 48px -18px rgba(0,0,0,.45);border-color:rgba(245,158,11,.65)!important}
+main img{transition:transform .45s ease}
+main a:hover img{transform:scale(1.04)}
+h1{letter-spacing:-.02em;line-height:1.08}
+h2{letter-spacing:-.015em}
+footer{border-top:3px solid #f59e0b}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
