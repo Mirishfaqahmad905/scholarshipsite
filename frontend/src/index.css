@@ -155,3 +155,11 @@ button[aria-label="Logout"]:hover{background:#ef4444!important;transform:transla
 input[type="checkbox"],input[type="radio"]{accent-color:#f59e0b;width:1rem;height:1rem}
 ::placeholder{opacity:.65}
 @media(max-width:640px){h1{font-size:2rem!important}main{overflow-x:hidden}button,a{min-height:40px}}
+
+
+/* Poster cards: easier look */
+article img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:14px 14px 0 0;background:#0f172a}
+article h3{font-size:1.18rem;line-height:1.35}
+article p{line-height:1.65}
+main{font-size:16.5px}
+@media(max-width:640px){article img{aspect-ratio:16/10}}
