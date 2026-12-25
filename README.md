@@ -86,3 +86,4 @@ NODE_ENV=production
 - **Student Account:**
   - **Email:** `user@scholarship.org`
   - **Password:** `user123`
+Note: scholarship cards show poster images on the live site.
