@@ -713,3 +713,12 @@ for (const s of inMemoryStore.scholarships) {
     Object.assign(s,{opportunityType:'scholarship',hostUniversity:s.university,fundingType:'Full',financialCoverage:s.amount,eligibilityCriteria:s.eligibility,requiredDocuments:'Academic transcripts, degree certificates, recommendation letters and statement of purpose. Check the official link for the full list.',applicationFee:'Free / No Application Fee',officialLink:s.applyLink,image:'/uploads/campus.svg',status:'open'});
   }
 }
+
+const extraList = inMemoryStore.extraScholarships || (typeof extraScholarships !== 'undefined' ? extraScholarships : []);
+for (const s of extraList) {
+  if (/vanier/i.test(s.title)) continue;
+  if (!inMemoryStore.scholarships.some((x) => x._id === s._id)) {
+    const d = new Date(s.deadline); if (d < new Date()) d.setFullYear(d.getFullYear() + 1);
+    inMemoryStore.scholarships.push({...s, deadline:d, status:'open'});
+  }
+}
