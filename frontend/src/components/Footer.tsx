@@ -253,7 +253,7 @@ export const Footer: React.FC = () => {
 
         <div className="pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} {siteName}. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {siteLink && (
               <a href={siteLink} target="_blank" rel="noreferrer" className="hover:text-[#D4AF37] transition-colors flex items-center gap-1">
                 <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -263,7 +263,7 @@ export const Footer: React.FC = () => {
             <Link to="/scholarships" className="hover:text-[#D4AF37] transition-colors">Directory</Link>
             <Link to="/blog" className="hover:text-[#D4AF37] transition-colors">Articles</Link>
             <Link to="/about" className="hover:text-[#D4AF37] transition-colors">About</Link>
-            <Link to="/contact" className="hover:text-[#D4AF37] transition-colors">Contact</Link>
+            <Link to="/contact" className="hover:text-[#D4AF37] transition-colors">Contact</Link>           <Link to="/privacy" className="hover:text-[#D4AF37] transition-colors">Privacy Policy</Link>           <Link to="/terms" className="hover:text-[#D4AF37] transition-colors">Terms</Link>           <Link to="/disclaimer" className="hover:text-[#D4AF37] transition-colors">Disclaimer</Link>           <Link to="/editorial-policy" className="hover:text-[#D4AF37] transition-colors">Editorial Policy</Link>
             <Link to="/login" className="text-slate-700 hover:text-slate-400 transition-colors text-[10px] ml-4 cursor-pointer select-none" title="Portal Sign In">Login</Link>
           </div>
         </div>
