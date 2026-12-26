@@ -8,7 +8,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { PrivateRoute } from './components/PrivateRoute';
 import { SocialFloatingWidget } from './components/SocialFloatingWidget';
-import { NewUserSubscriberModal } from './components/NewUserSubscriberModal';
+
 import { GoogleAdScriptLoader } from './components/GoogleAdScriptLoader';
 
 import { Home } from './pages/Home';
@@ -17,7 +17,7 @@ import { ScholarshipDetail } from './pages/ScholarshipDetail';
 import { BlogPage } from './pages/Blog';
 import { BlogDetail } from './pages/BlogDetail';
 import { About } from './pages/About';
-import { Contact } from './pages/Contact';
+import { Contact } from './pages/Contact';import { PrivacyPage, TermsPage, DisclaimerPage, EditorialPolicyPage } from './pages/Legal';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 
@@ -52,7 +52,7 @@ function AppContent() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
           <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<Contact />} />           <Route path="/privacy" element={<PrivacyPage />} />           <Route path="/terms" element={<TermsPage />} />           <Route path="/disclaimer" element={<DisclaimerPage />} />           <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Login />} />
 
@@ -77,7 +77,7 @@ function AppContent() {
       </main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <SocialFloatingWidget />}
-      {!isAdminRoute && <NewUserSubscriberModal />}
+      {/* Subscriber popup removed: intrusive interstitials harm UX and AdSense review */}
     </div>
   );
 }
