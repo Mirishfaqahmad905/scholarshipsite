@@ -729,3 +729,23 @@ const moreScholarships=[['sch-17','Commonwealth Shared Scholarship UK 2027','com
 for(const[id,title,slug,description,eligibility,amount,country,university,degreeLevel,category,deadline,applyLink,tags]of moreScholarships){if(!inMemoryStore.scholarships.some(s=>s._id===id||s.slug===slug)){inMemoryStore.scholarships.push({_id:id,title,slug,description,eligibility,amount,country,university,degreeLevel,category,deadline:new Date(deadline),imageUrl:'/uploads/campus.svg',applyLink,tags:tags.split(', '),featured:true,views:0,createdAt:new Date(),updatedAt:new Date(),opportunityType:'scholarship',hostUniversity:university,fundingType:'Full',financialCoverage:amount,eligibilityCriteria:eligibility,requiredDocuments:'Transcripts, degree certificates, recommendation letters and statement of purpose. See official link.',applicationFee:'Free / No Application Fee',officialLink:applyLink,image:'/uploads/campus.svg',status:'open'});}}
 
 for (const s of inMemoryStore.scholarships) { s.image = `/api/poster/${s._id}.svg`; s.imageUrl = s.image; }
+
+// Europe & Italy official scholarships: merge, remove expired, upcoming deadline first.
+try {
+  const { europeItalyScholarships } = await import('./europeItaly.js');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const seen = new Set();
+  inMemoryStore.scholarships = [...(inMemoryStore.scholarships||[]), ...europeItalyScholarships]
+    .filter((s)=>{ const d=new Date(s.deadline); if(!(d>=today)) return false; const k=String(s.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+'|'+String(s.deadline||''); if(seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a,b)=>new Date(a.deadline)-new Date(b.deadline))
+    .map((s,i)=>({ ...s, status:'open', isPublished:true, published:true, priorityRank:i+1, isTopScholarship:i<12, featured:i<12 ? true : s.featured }));
+} catch (e) { console.warn('Europe/Italy merge notice:', e.message); }
+// Complete posts are published; incomplete drafts stay unpublished.
+for (const key of ['blogs','blogPosts','posts','news']) {
+  if (Array.isArray(inMemoryStore[key])) {
+    inMemoryStore[key] = inMemoryStore[key].map((p)=>{
+      const complete = String(p.title||'').trim().length>5 && String(p.content||p.body||p.description||'').trim().length>=200;
+      return complete ? { ...p, published:true, isPublished:true, status:'published', publishedAt:p.publishedAt||new Date() } : p;
+    }).sort((a,b)=>new Date(b.publishedAt||b.createdAt||0)-new Date(a.publishedAt||a.createdAt||0));
+  }
+}
