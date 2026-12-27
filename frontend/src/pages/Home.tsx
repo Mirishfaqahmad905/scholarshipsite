@@ -24,7 +24,7 @@ export const Home: React.FC = () => {
           axios.get('/api/blogs'),
         ]);
         setScholarships(schRes.data);
-        setBlogs(blogRes.data);
+        setBlogs((blogRes.data || []).map((b: Blog) => ({ ...b, author: ['Dr. Sarah Chen', 'Marcus Vance'].includes(b.author) ? 'Mir Ishfaq Ahmad' : b.author })));
       } catch (err) {
         console.error('Error loading home page data:', err);
       } finally {
@@ -35,24 +35,24 @@ export const Home: React.FC = () => {
     fetchData();
   }, []);
 
-  const filteredScholarships = scholarships.filter((s) => {
+  const today = new Date(); today.setHours(0,0,0,0); const openScholarships = scholarships.filter((s) => { const d = s.deadline ? new Date(s.deadline) : null; return !d || isNaN(d.getTime()) || d >= today; }); const filteredScholarships = openScholarships.filter((s) => {
     if (activeTab === 'All') return true;
     return s.degreeLevel === activeTab;
   });
 
   const websiteSchema = {
     '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
+    '@type': 'WebSite',
     name: 'Scholarship Portal',
-    url: 'https://scholarship-portal.vercel.app',
-    description: 'Verified global scholarships and CSC grants directory for BS, MS, and PhD students worldwide.',
+    url: 'https://scholarshipsite-frontend.vercel.app',
+    description: 'Independent directory of CSC China and selected global scholarships with links to official portals.',
   };
 
   return (
     <div className="min-h-screen bg-[#0b1120] text-slate-100 pb-20">
       <SEO
         title="Global Scholarship Portal — CSC & Fully Funded Grants 2026"
-        description="Search thousands of fully funded international scholarships, Chinese Government CSC grants, and university funding for BS, MS, and PhD applicants."
+        description="Browse curated Chinese Government CSC scholarships and selected global grants, Chinese Government CSC grants, and university funding for BS, MS, and PhD applicants."
         keywords="scholarships 2026, CSC scholarship, fully funded study abroad, China CSC grant, degree scholarships"
         schema={websiteSchema}
       />
