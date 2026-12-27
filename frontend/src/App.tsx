@@ -15,7 +15,7 @@ import { Home } from './pages/Home';
 import { Scholarships, Internships, Fellowships, Seminars } from './pages/Scholarships';
 import { ScholarshipDetail } from './pages/ScholarshipDetail';
 import { BlogPage } from './pages/Blog';
-import { BlogDetail } from './pages/BlogDetail';
+import { BlogDetail } from './pages/BlogDetail';import { GuidesPage, GuidePage } from './pages/Guides';
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';import { PrivacyPage, TermsPage, DisclaimerPage, EditorialPolicyPage } from './pages/Legal';
 import { Login } from './pages/Login';
@@ -50,7 +50,7 @@ function AppContent() {
           <Route path="/seminars" element={<Seminars />} />
           <Route path="/opportunity/:id" element={<ScholarshipDetail />} />
           <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:id" element={<BlogDetail />} />
+          <Route path="/blog/:id" element={<BlogDetail />} />          <Route path="/guides" element={<GuidesPage />} />          <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />           <Route path="/privacy" element={<PrivacyPage />} />           <Route path="/terms" element={<TermsPage />} />           <Route path="/disclaimer" element={<DisclaimerPage />} />           <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
           <Route path="/login" element={<Login />} />
