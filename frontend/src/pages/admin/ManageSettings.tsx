@@ -219,7 +219,7 @@ export const ManageSettings: React.FC = () => {
                   type="url"
                   value={siteLink}
                   onChange={(e) => setSiteLink(e.target.value)}
-                  placeholder="https://scholarship-portal.vercel.app"
+                  placeholder="https://scholarshipsite-frontend.vercel.app"
                   className="w-full px-4 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>

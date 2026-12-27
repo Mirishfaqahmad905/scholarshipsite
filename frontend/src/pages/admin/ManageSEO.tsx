@@ -386,7 +386,7 @@ export const ManageSEO: React.FC = () => {
                 type="url"
                 value={canonicalUrl}
                 onChange={(e) => setCanonicalUrl(e.target.value)}
-                placeholder="https://scholarship-portal.vercel.app"
+                placeholder="https://scholarshipsite-frontend.vercel.app"
                 className="w-full px-4 py-3 bg-slate-950/80 border border-slate-700/80 rounded-2xl text-xs text-white focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
@@ -397,7 +397,7 @@ export const ManageSEO: React.FC = () => {
                 <Eye className="w-3.5 h-3.5 text-[#D4AF37]" /> Live Google Search Result Preview
               </div>
               <div className="space-y-1">
-                <div className="text-xs text-slate-400 truncate">{canonicalUrl || 'https://scholarship-portal.vercel.app'}</div>
+                <div className="text-xs text-slate-400 truncate">{canonicalUrl || 'https://scholarshipsite-frontend.vercel.app'}</div>
                 <div className="text-base text-blue-400 font-semibold hover:underline cursor-pointer truncate">
                   {metaTitle || 'Global Scholarship Portal | Fully Funded Overseas Grants'}
                 </div>
@@ -478,7 +478,7 @@ export const ManageSEO: React.FC = () => {
                 <img src={ogImage || '/uploads/default-scholarship.jpg'} alt="OG Preview" className="w-full h-44 object-cover" />
                 <div className="p-4 space-y-1">
                   <div className="text-[10px] uppercase font-bold text-slate-400">
-                    {canonicalUrl ? canonicalUrl.replace('https://', '') : 'scholarship-portal.vercel.app'}
+                    {canonicalUrl ? canonicalUrl.replace('https://', '') : 'scholarshipsite-frontend.vercel.app'}
                   </div>
                   <div className="text-sm font-semibold text-white">{ogTitle || metaTitle}</div>
                   <div className="text-xs text-slate-400 line-clamp-2">{ogDescription || metaDescription}</div>
@@ -545,8 +545,8 @@ export const ManageSEO: React.FC = () => {
                     '@context': 'https://schema.org',
                     '@type': 'EducationalOrganization',
                     name: metaTitle || 'Global Scholarship Portal',
-                    url: canonicalUrl || 'https://scholarship-portal.vercel.app',
-                    logo: 'https://scholarship-portal.vercel.app/uploads/default-scholarship.jpg',
+                    url: canonicalUrl || 'https://scholarshipsite-frontend.vercel.app',
+                    logo: 'https://scholarshipsite-frontend.vercel.app/uploads/default-scholarship.jpg',
                     description: metaDescription,
                   };
                   setStructuredDataJson(JSON.stringify(defaultObj, null, 2));

@@ -19,7 +19,7 @@ router.get('/', async (req, res) => {
       if (!setting) {
         setting = await Setting.create({
           siteName: 'Global Scholarship Portal',
-          siteLink: 'https://scholarship-portal.vercel.app',
+          siteLink: 'https://scholarshipsite-frontend.vercel.app',
           siteLogoUrl: '',
           contactEmail: 'techhub905@gmail.com',
           whatsapp: '+1234567890',
@@ -49,7 +49,7 @@ router.get('/', async (req, res) => {
     store.settings = {
       _id: 'settings-global-1',
       siteName: 'Global Scholarship Portal',
-      siteLink: 'https://scholarship-portal.vercel.app',
+      siteLink: 'https://scholarshipsite-frontend.vercel.app',
       siteLogoUrl: '',
       contactEmail: 'techhub905@gmail.com',
       whatsapp: '+1234567890',
@@ -99,7 +99,7 @@ router.put('/', protect, admin, async (req, res) => {
 
   const updateData = {
     siteName: siteName || 'Global Scholarship Portal',
-    siteLink: siteLink || 'https://scholarship-portal.vercel.app',
+    siteLink: siteLink || 'https://scholarshipsite-frontend.vercel.app',
     siteLogoUrl: siteLogoUrl !== undefined ? siteLogoUrl : '',
     contactEmail: contactEmail || '',
     whatsapp: whatsapp || '',

@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
 
-Sitemap: https://scholarship-portal.vercel.app/sitemap.xml
+Sitemap: https://scholarshipsite-frontend.vercel.app/sitemap.xml

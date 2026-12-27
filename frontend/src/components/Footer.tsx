@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
   const { settings } = useSocial();
 
   const siteName = settings?.siteName || 'Scholarship Portal';
-  const siteLink = settings?.siteLink || 'https://scholarship-portal.vercel.app';
+  const siteLink = settings?.siteLink || 'https://scholarshipsite-frontend.vercel.app';
   const contactEmail = settings?.contactEmail;
   const whatsapp = settings?.whatsapp;
   const whatsappMessage = settings?.whatsappMessage;

@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const settingSchema = new mongoose.Schema(
   {
     siteName: { type: String, default: 'Global Scholarship Portal' },
-    siteLink: { type: String, default: 'https://scholarship-portal.vercel.app' },
+    siteLink: { type: String, default: 'https://scholarshipsite-frontend.vercel.app' },
     siteLogoUrl: { type: String, default: '' },
     contactEmail: { type: String, default: 'techhub905@gmail.com' },
     whatsapp: { type: String, default: '+1234567890' },

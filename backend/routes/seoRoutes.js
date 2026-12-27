@@ -20,7 +20,7 @@ const getDefaultSeoData = () => ({
   metaKeywords:
     'scholarships, fully funded scholarships, study abroad, CSC scholarship, Fulbright, Chevening, DAAD, master scholarship, bachelor scholarship, phd fellowship',
   author: 'Global Scholarship Portal Team',
-  canonicalUrl: 'https://scholarship-portal.vercel.app',
+  canonicalUrl: 'https://scholarshipsite-frontend.vercel.app',
   ogTitle: 'Global Scholarship Portal - Verified International Grants & Fellowships',
   ogDescription:
     'Explore thousands of verified international scholarships with step-by-step application guidance, eligibility criteria, and deadline alerts.',
@@ -34,13 +34,13 @@ const getDefaultSeoData = () => ({
       '@context': 'https://schema.org',
       '@type': 'EducationalOrganization',
       name: 'Global Scholarship Portal',
-      url: 'https://scholarship-portal.vercel.app',
-      logo: 'https://scholarship-portal.vercel.app/uploads/default-scholarship.jpg',
+      url: 'https://scholarshipsite-frontend.vercel.app',
+      logo: 'https://scholarshipsite-frontend.vercel.app/uploads/default-scholarship.jpg',
     },
     null,
     2
   ),
-  robotsTxtContent: `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /register\n\nSitemap: https://scholarship-portal.vercel.app/sitemap.xml`,
+  robotsTxtContent: `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /register\n\nSitemap: https://scholarshipsite-frontend.vercel.app/sitemap.xml`,
   sitemapAutoGenerate: true,
   noIndexRoutes: ['/admin', '/login', '/register', '/dashboard'],
   updatedAt: new Date(),
@@ -97,7 +97,7 @@ router.put('/', protect, admin, async (req, res) => {
     metaDescription: metaDescription || '',
     metaKeywords: metaKeywords || '',
     author: author || 'Global Scholarship Portal Team',
-    canonicalUrl: canonicalUrl || 'https://scholarship-portal.vercel.app',
+    canonicalUrl: canonicalUrl || 'https://scholarshipsite-frontend.vercel.app',
     ogTitle: ogTitle || metaTitle || '',
     ogDescription: ogDescription || metaDescription || '',
     ogImage: ogImage || '/uploads/default-scholarship.jpg',
@@ -106,7 +106,7 @@ router.put('/', protect, admin, async (req, res) => {
     googleSiteVerification: googleSiteVerification || '',
     bingSiteVerification: bingSiteVerification || '',
     structuredDataJson: structuredDataJson || '',
-    robotsTxtContent: robotsTxtContent || `User-agent: *\nAllow: /\n\nSitemap: https://scholarship-portal.vercel.app/sitemap.xml`,
+    robotsTxtContent: robotsTxtContent || `User-agent: *\nAllow: /\n\nSitemap: https://scholarshipsite-frontend.vercel.app/sitemap.xml`,
     sitemapAutoGenerate: sitemapAutoGenerate !== undefined ? Boolean(sitemapAutoGenerate) : true,
     noIndexRoutes: Array.isArray(noIndexRoutes) ? noIndexRoutes : ['/admin', '/login', '/register'],
     updatedAt: new Date(),
@@ -146,8 +146,8 @@ router.put('/', protect, admin, async (req, res) => {
 // @desc    Serve dynamic robots.txt
 // @route   GET /robots.txt or GET /api/seo/robots.txt
 // @access  Public
-router.get('/robots.txt', async (req, res) => {
-  let content = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /register\n\nSitemap: https://scholarship-portal.vercel.app/sitemap.xml`;
+router.get(['/robots.txt', '/api/robots.txt'], async (req, res) => {
+  let content = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /register\n\nSitemap: https://scholarshipsite-frontend.vercel.app/sitemap.xml`;
 
   try {
     if (isDbConnected()) {
@@ -165,15 +165,15 @@ router.get('/robots.txt', async (req, res) => {
     console.error('Error fetching robots.txt content:', e);
   }
 
-  res.header('Content-Type', 'text/plain');
+  content = content.replaceAll('scholarship-portal.vercel.app', 'scholarshipsite-frontend.vercel.app'); res.header('Content-Type', 'text/plain');
   res.send(content);
 });
 
 // @desc    Serve dynamic sitemap.xml
 // @route   GET /sitemap.xml or GET /api/seo/sitemap.xml
 // @access  Public
-router.get('/sitemap.xml', async (req, res) => {
-  let baseUrl = 'https://scholarship-portal.vercel.app';
+router.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
+  let baseUrl = 'https://scholarshipsite-frontend.vercel.app';
   let scholarshipItems = [];
   let blogItems = [];
 
@@ -183,8 +183,8 @@ router.get('/sitemap.xml', async (req, res) => {
       if (seo && seo.canonicalUrl) {
         baseUrl = seo.canonicalUrl.replace(/\/$/, '');
       }
-      scholarshipItems = await Scholarship.find().select('_id updatedAt title');
-      blogItems = await Blog.find().select('_id updatedAt title');
+      scholarshipItems = await Scholarship.find().select('_id slug updatedAt title');
+      blogItems = await Blog.find().select('_id slug updatedAt title');
     } else {
       const store = getStore(req);
       if (store.seo && store.seo.canonicalUrl) {
@@ -197,23 +197,23 @@ router.get('/sitemap.xml', async (req, res) => {
     console.error('Error fetching sitemap items:', e);
   }
 
-  const staticUrls = [
+  baseUrl = 'https://scholarshipsite-frontend.vercel.app'; const staticUrls = [
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/scholarships`, priority: '0.9', changefreq: 'daily' },
     { loc: `${baseUrl}/blog`, priority: '0.8', changefreq: 'daily' },
     { loc: `${baseUrl}/about`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${baseUrl}/contact`, priority: '0.6', changefreq: 'monthly' },
+    { loc: `${baseUrl}/contact`, priority: '0.6', changefreq: 'monthly' }, { loc: `${baseUrl}/internships`, priority: '0.8', changefreq: 'daily' }, { loc: `${baseUrl}/fellowships`, priority: '0.8', changefreq: 'daily' }, { loc: `${baseUrl}/seminars`, priority: '0.7', changefreq: 'weekly' }, { loc: `${baseUrl}/guides`, priority: '0.9', changefreq: 'weekly' }, { loc: `${baseUrl}/guides/csc-type-a-vs-type-b`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/csc-scholarship-documents-checklist`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/choosing-csc-universities-and-supervisors`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/writing-csc-study-plan-and-research-proposal`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/privacy`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/terms`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/disclaimer`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/editorial-policy`, priority: '0.4', changefreq: 'yearly' },
   ];
 
   const dynamicUrls = [
     ...scholarshipItems.map((item) => ({
-      loc: `${baseUrl}/scholarship/${item._id}`,
+      loc: `${baseUrl}/scholarships/${item.slug || item._id}`,
       lastmod: item.updatedAt ? new Date(item.updatedAt).toISOString() : new Date().toISOString(),
       priority: '0.8',
       changefreq: 'weekly',
     })),
     ...blogItems.map((item) => ({
-      loc: `${baseUrl}/blog/${item._id}`,
+      loc: `${baseUrl}/blog/${item.slug || item._id}`,
       lastmod: item.updatedAt ? new Date(item.updatedAt).toISOString() : new Date().toISOString(),
       priority: '0.7',
       changefreq: 'weekly',

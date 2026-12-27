@@ -20,7 +20,7 @@ const seoSchema = new mongoose.Schema(
     },
     canonicalUrl: {
       type: String,
-      default: 'https://scholarship-portal.vercel.app',
+      default: 'https://scholarshipsite-frontend.vercel.app',
     },
     ogTitle: {
       type: String,
@@ -57,8 +57,8 @@ const seoSchema = new mongoose.Schema(
           '@context': 'https://schema.org',
           '@type': 'EducationalOrganization',
           name: 'Global Scholarship Portal',
-          url: 'https://scholarship-portal.vercel.app',
-          logo: 'https://scholarship-portal.vercel.app/uploads/default-scholarship.jpg',
+          url: 'https://scholarshipsite-frontend.vercel.app',
+          logo: 'https://scholarshipsite-frontend.vercel.app/uploads/default-scholarship.jpg',
           sameAs: [
             'https://facebook.com',
             'https://x.com',
@@ -77,7 +77,7 @@ Disallow: /admin
 Disallow: /login
 Disallow: /register
 
-Sitemap: https://scholarship-portal.vercel.app/sitemap.xml`,
+Sitemap: https://scholarshipsite-frontend.vercel.app/sitemap.xml`,
     },
     sitemapAutoGenerate: {
       type: Boolean,
