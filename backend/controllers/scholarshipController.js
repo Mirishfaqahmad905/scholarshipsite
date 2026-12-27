@@ -3,7 +3,7 @@ import Scholarship from '../models/Scholarship.js';
 import Category from '../models/Category.js';
 import Country from '../models/Country.js';
 import { inMemoryStore } from '../config/inMemoryStore.js';
-import { notifySubscribersNewScholarship } from './subscriberController.js';
+import { notifySubscribersNewScholarship } from './subscriberController.js';import { verifiedOnly } from '../utils/verifiedFilter.js';
 
 const getStore = (req) => req?.app?.locals?.inMemoryStore || inMemoryStore;
 const isDbConnected = () => mongoose.connection.readyState === 1;
@@ -18,7 +18,7 @@ export const getScholarships = async (req, res) => {
   // In-memory store fallback when DB is disconnected
   if (!isDbConnected()) {
     const store = getStore(req);
-    let scholarships = [...store.scholarships];
+    let scholarships = verifiedOnly(store.scholarships);
 
     if (targetType && targetType !== 'All') {
       scholarships = scholarships.filter(
@@ -92,15 +92,15 @@ export const getScholarships = async (req, res) => {
       ];
     }
 
-    let scholarships = await Scholarship.find(query).sort({ createdAt: -1 });
+    let scholarships = verifiedOnly(await Scholarship.find(query).sort({ createdAt: -1 }).lean());
     if (scholarships.length === 0 && (!search && (!degreeLevel || degreeLevel === 'All') && (!country || country === 'All') && (!category || category === 'All'))) {
       const store = getStore(req);
-      scholarships = store.scholarships;
+      scholarships = verifiedOnly(store.scholarships);
     }
     return res.json(scholarships);
   } catch (error) {
     const store = getStore(req);
-    return res.json(store.scholarships);
+    return res.json(verifiedOnly(store.scholarships));
   }
 };
 
