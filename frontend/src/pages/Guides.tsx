@@ -109,7 +109,7 @@ export const GuidePage: React.FC = () => {
       <nav className="text-xs opacity-70 mb-4"><Link to="/">Home</Link> / <Link to="/guides">Guides</Link> / {guide.title}</nav>
       <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 space-y-5 shadow-sm text-slate-800">
         <h1 className="text-3xl font-black leading-tight">{guide.title}</h1>
-        <p className="text-sm opacity-70">{byline} · {guide.minutes} min read</p>
+        <p className="text-sm opacity-70">{'By Mir Ishfaq Ahmad, Editor, Global Scholarship Portal · December 27, 2026 · Original editorial guide'} · {guide.minutes} min read</p>
         <p className="leading-relaxed">{guide.excerpt}</p>
         {guide.sections.map((s) => (
           <section key={s.heading} className="space-y-3">
