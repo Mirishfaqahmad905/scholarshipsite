@@ -263,7 +263,7 @@ export const Footer: React.FC = () => {
             <Link to="/scholarships" className="hover:text-[#D4AF37] transition-colors">Directory</Link>
             <Link to="/blog" className="hover:text-[#D4AF37] transition-colors">Articles</Link>
             <Link to="/about" className="hover:text-[#D4AF37] transition-colors">About</Link>
-            <Link to="/contact" className="hover:text-[#D4AF37] transition-colors">Contact</Link>           <Link to="/privacy" className="hover:text-[#D4AF37] transition-colors">Privacy Policy</Link>           <Link to="/terms" className="hover:text-[#D4AF37] transition-colors">Terms</Link>           <Link to="/disclaimer" className="hover:text-[#D4AF37] transition-colors">Disclaimer</Link>           <Link to="/editorial-policy" className="hover:text-[#D4AF37] transition-colors">Editorial Policy</Link>
+            <Link to="/contact" className="hover:text-[#D4AF37] transition-colors">Contact</Link>           <Link to="/privacy" className="hover:text-[#D4AF37] transition-colors">Privacy Policy</Link>           <Link to="/terms" className="hover:text-[#D4AF37] transition-colors">Terms</Link>           <Link to="/disclaimer" className="hover:text-[#D4AF37] transition-colors">Disclaimer</Link>           <Link to="/editorial-policy" className="hover:text-[#D4AF37] transition-colors">Editorial Policy</Link>          <Link to="/guides" className="hover:text-[#D4AF37] transition-colors">CSC Guides</Link>
             <Link to="/login" className="text-slate-700 hover:text-slate-400 transition-colors text-[10px] ml-4 cursor-pointer select-none" title="Portal Sign In">Login</Link>
           </div>
         </div>
