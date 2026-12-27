@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.2em] mb-6 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>Verified 2026 Academic Grants Directory</span>
+            <span>CSC China and Global Grants — Checked Against Official Portals</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-serif font-semibold tracking-tight text-white leading-[1.15]">
@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed font-sans max-w-2xl mx-auto">
-            Browse verified Bachelors, Masters, and PhD funding opportunities across China, USA, UK, Finland, Germany, and top worldwide universities.
+            A focused directory for Chinese Government CSC scholarships and selected global grants, with step-by-step portal guidance and direct links to official university and ministry pages. Always confirm deadlines on the official portal before applying.
           </p>
         </div>
 
@@ -108,20 +108,20 @@ export const HeroSection: React.FC = () => {
         {/* Stats Badges */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-center">
           <div className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800/80 backdrop-blur-sm">
-            <div className="text-2xl font-serif font-bold text-[#D4AF37]">500+</div>
-            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">Verified Grants</div>
+            <div className="text-2xl font-serif font-bold text-[#D4AF37]">Curated</div>
+            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">LISTINGS WITH OFFICIAL LINKS</div>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800/80 backdrop-blur-sm">
-            <div className="text-2xl font-serif font-bold text-white">45+</div>
-            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">Countries Supported</div>
+            <div className="text-2xl font-serif font-bold text-white">Multi-country</div>
+            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">DESTINATIONS COVERED</div>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800/80 backdrop-blur-sm">
-            <div className="text-2xl font-serif font-bold text-[#D4AF37]">100%</div>
-            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">Official Direct Links</div>
+            <div className="text-2xl font-serif font-bold text-[#D4AF37]">Direct</div>
+            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">LINKS TO OFFICIAL PORTALS</div>
           </div>
           <div className="p-4 rounded-2xl bg-slate-900/50 border border-slate-800/80 backdrop-blur-sm">
-            <div className="text-2xl font-serif font-bold text-white">$150M+</div>
-            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">Combined Funding</div>
+            <div className="text-2xl font-serif font-bold text-white">Free</div>
+            <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1 font-medium">TO BROWSE — NO AGENT NEEDED</div>
           </div>
         </div>
       </div>
