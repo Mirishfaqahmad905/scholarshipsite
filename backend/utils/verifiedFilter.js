@@ -10,7 +10,7 @@ export function isOfficialUrl(raw) {
   if (!raw || typeof raw !== 'string') return false;
   try {
     const u = new URL(raw.trim());
-    if (u.protocol !== 'https:') return false;
+    if (!['https:','http:'].includes(u.protocol)) return false;
     const host = u.hostname.toLowerCase().replace(/^www\./, '');
     if (BLOCKED.some((b) => host.includes(b))) return false;
     if (OFFICIAL_SUFFIX.test(host)) return true;
@@ -21,7 +21,7 @@ export function isOfficialUrl(raw) {
 
 export function isVerifiedReal(s) {
   if (!s || !s.title || !(s.university || s.organization || s.hostOrganization || s.provider)) return false;
-  if (s.status && String(s.status).toLowerCase() !== 'published') return false;
+  if (s.status && !['published','open','active'].includes(String(s.status).toLowerCase())) return false;
   if (s.isPublished === false || s.published === false) return false;
   const deadline = s.deadline ? new Date(s.deadline) : null;
   if (!deadline || isNaN(deadline.getTime())) return false;
