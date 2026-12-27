@@ -49,5 +49,14 @@ export function sanitizeScholarship(s) {
 }
 
 export function verifiedOnly(list) {
-  return (Array.isArray(list) ? list : []).filter(isVerifiedReal).map(sanitizeScholarship);
+  return sortUpcoming((Array.isArray(list) ? list : []).filter(isVerifiedReal).map(sanitizeScholarship));
+}
+
+// Automatic ordering: expired removed above; soonest upcoming deadline first.
+// The first 12 are highlighted as top/featured scholarships.
+export function sortUpcoming(list){
+  const seen=new Set(); const today=new Date(); today.setHours(0,0,0,0);
+  const clean=(Array.isArray(list)?list:[]).filter((s)=>{const k=String(s.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+'|'+String(s.deadline||''); if(seen.has(k))return false; seen.add(k); return true;});
+  clean.sort((a,b)=>(new Date(a.deadline).getTime()-new Date(b.deadline).getTime())||(Number(!!b.featured)-Number(!!a.featured))||String(a.title).localeCompare(String(b.title)));
+  return clean.map((s,i)=>{const daysLeft=Math.ceil((new Date(s.deadline).getTime()-today.getTime())/86400000); const isTop=i<12; return {...s,priorityRank:i+1,daysLeft,isTopScholarship:isTop,isClosingSoon:daysLeft<=60,featured:isTop?true:s.featured,status:'open',isPublished:true,published:true};});
 }
