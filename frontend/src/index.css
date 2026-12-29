@@ -1,4 +1,4 @@
-@import "tailwindcss"; body.light-theme main section:first-of-type:has(img) h1,body.light-theme main section:first-of-type:has(img) h2{color:#ffffff!important;text-shadow:0 2px 12px rgba(0,0,0,.65)} body.light-theme main section:first-of-type:has(img) p{color:#e2e8f0!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@import "tailwindcss"; body.light-theme main section[class*="bg-[#0b1120]"] h1,body.light-theme main section[class*="bg-[#0b1120]"] h2{color:#ffffff!important;text-shadow:0 2px 12px rgba(0,0,0,.65)} body.light-theme main section[class*="bg-[#0b1120]"] p{color:#e2e8f0!important;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 
 @layer base {
   body {
