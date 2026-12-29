@@ -51,11 +51,11 @@ Create a `.env` file in the root directory using `.env.example`:
 VITE_API_URL=
 
 # MongoDB Connection String (Supports MONGODB_URI, MONGO_URI, or DATABASE_URL)
-MONGODB_URI=mongodb+srv://techhub905_db_user:lE6ZJ2Ygh5sujI1t@cluster0.efqbfvq.mongodb.net/scholarship_portal?retryWrites=true&w=majority
-MONGO_URI=mongodb+srv://techhub905_db_user:lE6ZJ2Ygh5sujI1t@cluster0.efqbfvq.mongodb.net/scholarship_portal?retryWrites=true&w=majority
+MONGODB_URI=<set-in-vercel-environment-variables>
+MONGODB_URI=<set-in-vercel-environment-variables>
 
 # JWT Authentication Secret
-JWT_SECRET=scholarship_portal_super_secret_jwt_key_2026
+Set admin credentials and secrets only in environment variables; never commit them.
 
 # Node Environment
 NODE_ENV=production
@@ -78,12 +78,12 @@ NODE_ENV=production
 
 ---
 
-## 🔐 Default Admin & Student Accounts
+Set admin credentials and secrets only in environment variables; never commit them.
 
 - **Admin Account:**
   - **Email:** `admin@scholarship.org`
-  - **Password:** `admin123`
+Set admin credentials and secrets only in environment variables; never commit them.
 - **Student Account:**
   - **Email:** `user@scholarship.org`
-  - **Password:** `user123`
+Set admin credentials and secrets only in environment variables; never commit them.
 Note: scholarship cards show poster images on the live site.
