@@ -23,7 +23,7 @@ const getDefaultSeoData = () => ({
   canonicalUrl: 'https://scholarshipsite-frontend.vercel.app',
   ogTitle: 'Global Scholarship Portal - Verified International Grants & Fellowships',
   ogDescription:
-    'Explore thousands of verified international scholarships with step-by-step application guidance, eligibility criteria, and deadline alerts.',
+    'Explore verified international scholarships with step-by-step application guidance, eligibility criteria, and deadline alerts.',
   ogImage: '/uploads/default-scholarship.jpg',
   twitterCard: 'summary_large_image',
   twitterSite: '@scholarshipportal',
@@ -206,21 +206,21 @@ router.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
   ];
 
   const dynamicUrls = [
-    ...scholarshipItems.map((item) => ({
-      loc: `${baseUrl}/scholarships/${item.slug || item._id}`,
+    ...scholarshipItems.filter((i) => !i.deadline || new Date(i.deadline) >= new Date()).map((item) => ({
+      loc: `${baseUrl}/scholarships/${item._id}`,
       lastmod: item.updatedAt ? new Date(item.updatedAt).toISOString() : new Date().toISOString(),
       priority: '0.8',
       changefreq: 'weekly',
     })),
     ...blogItems.map((item) => ({
-      loc: `${baseUrl}/blog/${item.slug || item._id}`,
+      loc: `${baseUrl}/blog/${item._id}`,
       lastmod: item.updatedAt ? new Date(item.updatedAt).toISOString() : new Date().toISOString(),
       priority: '0.7',
       changefreq: 'weekly',
     })),
   ];
 
-  const allUrls = [...staticUrls, ...dynamicUrls];
+  const extra = ['/guides','/privacy','/terms','/disclaimer','/editorial-policy','/guides/how-to-verify-a-scholarship-is-legitimate','/guides/scholarship-application-timeline-12-month-plan','/guides/how-to-choose-a-scholarship-shortlist','/guides/recommendation-letter-request-checklist'].map((p) => ({ loc: baseUrl + p, priority: '0.7', changefreq: 'monthly' })); const allUrls = [...staticUrls, ...extra, ...dynamicUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
