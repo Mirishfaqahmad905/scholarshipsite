@@ -13,7 +13,7 @@ const defaultSettings: SiteSettings = {
   siteName: 'Global Scholarship Portal',
   siteLink: 'https://scholarshipsite-frontend.vercel.app',
   contactEmail: 'techhub905@gmail.com',
-  whatsapp: '+1234567890',
+  whatsapp: '+923463079238',
   whatsappMessage: 'Hello! I need scholarship application help.',
   github: 'https://github.com/techhub905',
   snapchat: 'https://snapchat.com',
@@ -42,7 +42,7 @@ export const SocialProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       setLoading(true);
       const { data } = await axios.get('/api/settings');
       if (data) {
-        setSettings(data);
+        setSettings({ ...defaultSettings, ...data, whatsapp: data.whatsapp && !String(data.whatsapp).includes('1234567890') ? data.whatsapp : defaultSettings.whatsapp });
       }
     } catch (err) {
       console.error('Failed to load social settings from backend:', err);
