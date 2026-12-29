@@ -183,8 +183,8 @@ router.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
       if (seo && seo.canonicalUrl) {
         baseUrl = seo.canonicalUrl.replace(/\/$/, '');
       }
-      scholarshipItems = await Scholarship.find().select('_id slug updatedAt title');
-      blogItems = await Blog.find().select('_id slug updatedAt title');
+      scholarshipItems = await Scholarship.find().select('_id slug updatedAt title deadline status');
+      blogItems = await Blog.find().select('_id slug updatedAt title deadline status');
     } else {
       const store = getStore(req);
       if (store.seo && store.seo.canonicalUrl) {
@@ -202,11 +202,11 @@ router.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
     { loc: `${baseUrl}/scholarships`, priority: '0.9', changefreq: 'daily' },
     { loc: `${baseUrl}/blog`, priority: '0.8', changefreq: 'daily' },
     { loc: `${baseUrl}/about`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${baseUrl}/contact`, priority: '0.6', changefreq: 'monthly' }, { loc: `${baseUrl}/internships`, priority: '0.8', changefreq: 'daily' }, { loc: `${baseUrl}/fellowships`, priority: '0.8', changefreq: 'daily' }, { loc: `${baseUrl}/seminars`, priority: '0.7', changefreq: 'weekly' }, { loc: `${baseUrl}/guides`, priority: '0.9', changefreq: 'weekly' }, { loc: `${baseUrl}/guides/csc-type-a-vs-type-b-explained`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/csc-application-documents-checklist`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/choosing-a-csc-university-and-pre-admission`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/writing-a-csc-study-plan`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/privacy`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/terms`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/disclaimer`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/editorial-policy`, priority: '0.4', changefreq: 'yearly' },
+    { loc: `${baseUrl}/contact`, priority: '0.6', changefreq: 'monthly' }, { loc: `${baseUrl}/guides`, priority: '0.8', changefreq: 'daily' }, { loc: `${baseUrl}/privacy`, priority: '0.8', changefreq: 'daily' }, { loc: `${baseUrl}/terms`, priority: '0.7', changefreq: 'weekly' }, { loc: `${baseUrl}/guides`, priority: '0.9', changefreq: 'weekly' }, { loc: `${baseUrl}/guides/csc-type-a-vs-type-b-explained`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/csc-application-documents-checklist`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/choosing-a-csc-university-and-pre-admission`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/guides/writing-a-csc-study-plan`, priority: '0.8', changefreq: 'monthly' }, { loc: `${baseUrl}/privacy`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/terms`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/disclaimer`, priority: '0.3', changefreq: 'yearly' }, { loc: `${baseUrl}/editorial-policy`, priority: '0.4', changefreq: 'yearly' },
   ];
 
   const dynamicUrls = [
-    ...scholarshipItems.filter((i) => !i.deadline || new Date(i.deadline) >= new Date()).map((item) => ({
+    ...scholarshipItems.filter((i) => !/^(sem|int|fel)-/.test(String(i._id)) && !['sch-1','sch-2','sch-3','sch-4','sch-5','sch-6'].includes(String(i._id)) && (!i.deadline || new Date(i.deadline) >= new Date())).map((item) => ({
       loc: `${baseUrl}/scholarships/${item._id}`,
       lastmod: item.updatedAt ? new Date(item.updatedAt).toISOString() : new Date().toISOString(),
       priority: '0.8',
@@ -220,7 +220,7 @@ router.get(['/sitemap.xml', '/api/sitemap.xml'], async (req, res) => {
     })),
   ];
 
-  const extra = ['/guides','/privacy','/terms','/disclaimer','/editorial-policy','/guides/how-to-verify-a-scholarship-is-legitimate','/guides/scholarship-application-timeline-12-month-plan','/guides/how-to-choose-a-scholarship-shortlist','/guides/recommendation-letter-request-checklist'].map((p) => ({ loc: baseUrl + p, priority: '0.7', changefreq: 'monthly' })); const allUrls = [...staticUrls, ...extra, ...dynamicUrls];
+  const extra = ['/guides/how-to-choose-a-scholarship-shortlist','/guides/recommendation-letter-request-checklist'].map((p) => ({ loc: baseUrl + p, priority: '0.7', changefreq: 'monthly' })); const allUrls = [...staticUrls, ...extra, ...dynamicUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
